@@ -1,0 +1,13 @@
+<!-- Headless version of launch/visualization.launch: no RViz, bag/output paths as arguments.
+     The node reads the bag offline, deskews every Livox scan with the encoder angle and
+     writes the "rotlidar" text file (x y z | raw x y z | intensity | motor angle | time). -->
+<launch>
+  <arg name="bag"/>
+  <arg name="out"/>
+  <node pkg="motor_lidar_calib" type="motor_lidar_calib_node" name="motor_lidar_calib_node"
+        output="screen" required="true">
+    <rosparam file="$(find motor_lidar_calib)/config/calib.yaml"/>
+    <param name="bagFilePath" value="$(arg bag)"/>
+    <param name="rotlidarFilePath" value="$(arg out)"/>
+  </node>
+</launch>
